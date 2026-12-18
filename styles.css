@@ -635,3 +635,18 @@ html {
 .article-box a.missing {
     color: var(--missing-link-color);
 }
+
+.panel-title-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.panel-title-note {
+    font-size: 0.85rem;
+    font-weight: normal;
+}
+
+.panel .panel-title a {
+    color: var(--title-text);
+}
