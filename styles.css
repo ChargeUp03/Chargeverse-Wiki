@@ -2,7 +2,7 @@
 :root {
     /* Fonts: Clean system sans-serif fallback */
     --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    
+
     /* Default Light Theme (Mario Red Stripe) */
     --bg-color-1: #E52521; /* Mario Red */
     --bg-color-2: #cc1b18; /* Slightly darker red for stripe */
@@ -15,9 +15,13 @@
     --btn-border: #cccccc;
     --icon-color: #ffffff;
     --link-color: #0645ad;
+    --missing-link-color: #ba0000;
     --title-bg: #cc1b18;
     --title-text: #ffffff;
     --soft-bg: #f4f4f4;
+
+    /* One shadow for everything that floats over the stripe */
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 [data-theme="dark"] {
@@ -33,10 +37,18 @@
     --btn-border: #444444;
     --icon-color: #e0e0e0;
     --link-color: #7db3ff;
+    --missing-link-color: #ff7a7a;
     --title-bg: #1a1a1a;
     --title-text: #e0e0e0;
     --soft-bg: #262626;
 }
+
+/*
+   Spacing sits on a 4px grid (0.25rem steps).
+   Type sizes: 0.75 / 0.875 / 1 / 1.125 / 1.25 / 1.75 / 2.5 rem.
+   Radii: 8px for panels, buttons and tiles, 4px for small inner pieces.
+   Hover = a quick surface change only, one easing, 0.15s.
+*/
 
 /* --- Base Styles --- */
 * {
@@ -57,7 +69,7 @@ body {
         var(--bg-color-2) 20px,
         var(--bg-color-2) 40px
     );
-    transition: background 0.3s ease, color 0.3s ease;
+    transition: color 0.15s ease-out;
 }
 
 /* --- Top Bar & Controls --- */
@@ -69,8 +81,8 @@ body {
 }
 
 .logo-placeholder {
-    font-weight: bold;
-    font-size: 1.2rem;
+    font-weight: 600;
+    font-size: 1.25rem;
     color: var(--hero-text);
 }
 
@@ -90,7 +102,7 @@ body {
     justify-content: center;
     padding: 0.5rem;
     border-radius: 50%;
-    transition: background 0.2s;
+    transition: background-color 0.15s ease-out;
 }
 
 .icon-btn:hover {
@@ -119,7 +131,7 @@ body {
     color: var(--panel-text);
     font-family: var(--font-main);
     font-size: 16px; /* 16px stops iPhones zooming in on focus */
-    padding: 0 10px 0 15px;
+    padding: 0 12px 0 16px;
 }
 
 .search-container .icon-btn {
@@ -141,16 +153,17 @@ body {
 .hero {
     margin-bottom: 3rem;
     color: var(--hero-text);
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .hero h1 {
     font-size: 2.5rem;
+    font-weight: 600;
     margin-bottom: 0.5rem;
 }
 
 .hero p {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     opacity: 0.9;
 }
 
@@ -158,8 +171,8 @@ body {
 .button-grid {
     display: grid;
     grid-template-columns: 1fr; /* 1 wide on mobile */
-    gap: 1.5rem; 
-    padding: 1rem 0; 
+    gap: 1.5rem;
+    padding: 1rem 0;
 }
 
 .nav-button {
@@ -168,18 +181,16 @@ body {
     color: var(--panel-text);
     background: var(--btn-bg);
     border: 1px solid var(--btn-border);
-    padding: 1.2rem;
+    padding: 1.25rem;
     border-radius: 8px;
     font-weight: 600;
-    font-size: 1.1rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2); 
-    transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.2s ease;
+    font-size: 1.125rem;
+    box-shadow: var(--shadow);
+    transition: background-color 0.15s ease-out;
 }
 
 .nav-button:hover {
     background: var(--btn-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
 }
 
 /* Desktop layout: 2 wide */
@@ -192,38 +203,39 @@ body {
 /* Story Text Styling */
 .story {
     text-align: left;
-    
+
     white-space: pre-line;
 
     font-family: var(--font-main);
     color: var(--panel-text);
 
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.75;
 
     padding: 1.5rem;
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
 /* --- Notice Banner --- */
 .notice {
     max-width: 900px;
     margin: 1rem auto 0;
-    padding: 1.2rem 1.5rem;
+    padding: 1.25rem 1.5rem;
     text-align: left;
 
     font-family: var(--font-main);
     color: var(--panel-text);
     background: var(--panel-bg);
     border: 1px solid var(--btn-border);
-    border-left: 6px solid #E52521; /* Mario Red accent, visible in both themes */
+    border-left: 4px solid #E52521; /* Mario Red accent, visible in both themes */
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    box-shadow: var(--shadow);
 }
 
 .notice h2 {
-    font-size: 1.2rem;
-    margin-bottom: 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
 }
 
 .notice p {
@@ -279,8 +291,9 @@ body {
     padding: 0 1.5rem 2rem;
 }
 
+/* Column gutters: 8px padding on each column, pulled back by the same */
 .cols {
-    margin: 0 -6px;
+    margin: 0 -8px;
 }
 
 .cols:after,
@@ -291,18 +304,18 @@ body {
     clear: both;
 }
 
-.col-full { padding: 6px; }
+.col-full { padding: 8px; }
 .col-main { float: left; width: 66.666%; }
-.col-side { float: left; width: 33.333%; padding: 6px; }
-.col-half { float: left; width: 50%; padding: 6px; }
+.col-side { float: left; width: 33.333%; padding: 8px; }
+.col-half { float: left; width: 50%; padding: 8px; }
 
 /* Wiki-style panels */
 .panel {
     background: var(--panel-bg);
     color: var(--panel-text);
     border: 1px solid var(--btn-border);
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
     text-align: left;
     overflow: hidden;
 }
@@ -314,14 +327,14 @@ body {
 .panel-title {
     background: var(--title-bg);
     color: var(--title-text);
-    font-size: 1.05rem;
-    font-weight: bold;
-    padding: 0.5rem 0.9rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
     margin: 0;
 }
 
 .panel-body {
-    padding: 0.9rem 1rem;
+    padding: 1rem;
     line-height: 1.6;
 }
 
@@ -335,7 +348,7 @@ body {
     background: var(--soft-bg);
     text-align: center;
     line-height: 140px;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     opacity: 0.8;
 }
 
@@ -346,8 +359,9 @@ body {
 }
 
 .intro h1 {
-    font-size: 1.8rem;
-    margin-bottom: 0.4rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
 }
 
 .intro p {
@@ -358,7 +372,7 @@ body {
 .tile {
     float: left;
     width: 20%;
-    padding: 6px;
+    padding: 8px;
 }
 
 .tile-link {
@@ -372,13 +386,13 @@ body {
     background: var(--btn-bg);
     border: 1px solid var(--btn-border);
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    box-shadow: var(--shadow);
     overflow: hidden;
+    transition: background-color 0.15s ease-out;
 }
 
 .tile-link:hover {
     background: var(--btn-hover);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
 }
 
 .tile-img {
@@ -386,7 +400,7 @@ body {
     top: 8px;
     left: 8px;
     right: 8px;
-    bottom: 50px;
+    bottom: 48px;
     border: 2px dashed var(--btn-border);
     background: var(--soft-bg);
     text-align: center;
@@ -397,6 +411,8 @@ body {
     display: block;
     width: 100%;
     height: 100%;
+    image-rendering: pixelated;
+    object-fit: contain;
 }
 
 .tile-label {
@@ -404,12 +420,12 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 50px;
-    padding: 0 6px;
+    height: 48px;
+    padding: 0 8px;
     display: table;
     width: 100%;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     line-height: 1.2;
     text-align: center;
 }
@@ -421,24 +437,25 @@ body {
 
 /* Did you know */
 .facts-list {
-    margin: 0 0 0.8rem 1.1rem;
+    margin: 0 0 1rem 1.25rem;
 }
 
 .facts-list li {
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.75rem;
 }
 
 .btn {
     display: inline-block;
     cursor: pointer;
     font-family: var(--font-main);
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--panel-text);
     background: var(--btn-bg);
     border: 1px solid var(--btn-border);
-    border-radius: 6px;
-    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.15s ease-out;
 }
 
 .btn:hover {
@@ -447,7 +464,7 @@ body {
 
 /* News boxes: grow with their content, never clip */
 .news-body {
-    min-height: 170px;
+    min-height: 168px;
 }
 
 .news-list {
@@ -457,7 +474,7 @@ body {
 }
 
 .news-list li {
-    padding: 0.4rem 0;
+    padding: 0.5rem 0;
     border-bottom: 1px dotted var(--btn-border);
 }
 
@@ -466,20 +483,20 @@ body {
 }
 
 .news-date {
-    font-weight: bold;
-    margin-right: 0.4rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
 }
 
 /* Footer */
 .site-footer {
-    margin-top: 6px;
+    margin-top: 8px;
     padding: 1rem;
     text-align: center;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.6;
 }
 
-.site-footer p { margin-bottom: 0.3rem; }
+.site-footer p { margin-bottom: 0.25rem; }
 
 /* Small screens */
 @media (max-width: 800px) {
@@ -490,13 +507,8 @@ body {
 
 @media (max-width: 560px) {
     .col-half { float: none; width: 100%; }
-    .intro-logo { float: none; margin: 0 auto 0.8rem; }
+    .intro-logo { float: none; margin: 0 auto 0.75rem; }
     .wrap { padding: 0 0.5rem 1.5rem; }
-}
-
-.tile-img img {
-    image-rendering: pixelated;
-    object-fit: contain;
 }
 
 html {
@@ -513,8 +525,8 @@ html {
     left: 0;
     box-sizing: border-box;
     width: 100%;
-    height: 78%;                    
-    height: calc(100% - 50px);      
+    height: 78%;
+    height: calc(100% - 48px);
     padding: 14% 8% 3%;
     object-fit: contain;
     image-rendering: pixelated;
@@ -523,7 +535,7 @@ html {
 /* Logo beside the intro text */
 .intro-logo-img {
     float: left;
-    width: 250px;
+    width: 248px;
     max-width: 40%;
     height: auto;
     margin: 0 1.5rem 0.5rem 0;
@@ -541,7 +553,7 @@ html {
 /* Phones: 3 buttons across, smaller labels */
 @media (max-width: 640px) {
     .tile { width: 33.333%; padding: 4px; }
-    .tile-label { height: 36px; font-size: 0.8rem; }
+    .tile-label { height: 36px; font-size: 0.75rem; }
     .tile-link > img { height: calc(100% - 36px); }
 }
 
@@ -587,7 +599,7 @@ html {
 
 [data-spoilers="on"] .spoiler {
     background-color: currentColor;
-    border-radius: 3px;
+    border-radius: 4px;
     cursor: pointer;
 }
 
@@ -608,14 +620,15 @@ html {
 /* Back to top, in the footer box */
 .site-footer .back-to-top {
     display: inline-block;
-    margin-bottom: 0.4rem;
-    padding: 0.3rem 0.9rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 1rem;
     border: 1px solid var(--btn-border);
-    border-radius: 6px;
+    border-radius: 8px;
     background: var(--btn-bg);
     color: var(--panel-text);
     font-weight: 600;
     text-decoration: none;
+    transition: background-color 0.15s ease-out;
 }
 
 .site-footer .back-to-top:hover {
@@ -623,14 +636,6 @@ html {
 }
 
 /* ---------- Missing pages (red links) ---------- */
-:root {
-    --missing-link-color: #ba0000;
-}
-
-[data-theme="dark"] {
-    --missing-link-color: #ff7a7a;
-}
-
 .panel a.missing,
 .article-box a.missing {
     color: var(--missing-link-color);
@@ -643,10 +648,34 @@ html {
 }
 
 .panel-title-note {
-    font-size: 0.85rem;
-    font-weight: normal;
+    font-size: 0.875rem;
+    font-weight: 400;
 }
 
 .panel .panel-title a {
     color: var(--title-text);
+}
+
+/* ---------- Keyboard focus ---------- */
+/* White ring for things that sit on the stripe */
+.icon-btn:focus-visible,
+.nav-button:focus-visible,
+.tile-link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Link-colored ring for things that sit on a light or dark panel */
+.btn:focus-visible,
+.site-footer .back-to-top:focus-visible,
+.search-container .icon-btn:focus-visible,
+.panel a:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
+}
+
+/* The search input hides its own outline, so ring the whole box instead */
+.search-container:focus-within {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
 }
