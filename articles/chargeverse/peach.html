@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peach - Chargeverse Wiki</title>
+
+    <!-- Search info: the index builder will read these. Keep them filled in. -->
+    <meta name="description" content="desc">
+    <meta name="aliases" content="Mario; Super Mario">
+    <meta name="page-type" content="article"> <!-- article | list | disambiguation -->
+    <meta name="icon" content="../../sprites/characters/primary_chargeverse/mario.png"> <!-- path from the site root; remove if the page has no icon -->
+
+    <link rel="apple-touch-icon" href="../../site_assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../site_assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../site_assets/favicon-16x16.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Chargeverse Wiki">
+    <meta name="theme-color" content="#cc1b18" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="../../site_assets/site.webmanifest">
+
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../article.css">
+    <script src="../../script.js"></script>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a class="site-logo" href="../../index.html"><img src="../../site_assets/The Chargeverse Logo.png" alt="Chargeverse Wiki home"></a>
+        <div class="controls">
+            <div class="search-container" id="search-box">
+                <form class="search-form" id="search-form" action="../../search.html" method="get">
+                    <input class="search-input" id="search-input" type="text" name="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+                    <button class="icon-btn" id="search-btn" type="button" aria-label="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    </button>
+                </form>
+            </div>
+            <button class="icon-btn" id="spoiler-toggle" type="button" aria-label="Spoiler mode" title="Spoiler mode">
+                <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>
+            </button>
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+                <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 3a9 9 0 1 0 8.7 11.6A7 7 0 0 1 12.3 3z"/></svg>
+                <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="article-wrap">
+        <div class="article-box">
+
+            <h1 class="article-title">Peach</h1>
+
+            <div class="banner banner-wip"><img class="banner-icon" src="../../sprites/banner/mario_builder.png" alt=""><div class="banner-text"><strong class="banner-title">This article is a WIP.</strong>Information in this article may be subject to change.</div></div>
+
+            <div class="article-layout" id="article-layout">
+
+                <!-- Table of contents: filled in automatically from the h2/h3 headings. Leave empty. -->
+                <div class="toc" id="toc">
+                    <div class="toc-title"><strong>Contents</strong></div>
+                    <ol id="toc-list"></ol>
+                </div>
+
+                <div class="article-content" id="article-content">
+
+                    <p>Princess Peach is one of the main characters of the Chargeverse and often the supporting protagonist alongside Mario.</p>
+                    <p>2nd paragraph</p>
+
+                    <!-- CHARACTER INFOBOX -->
+                    <table class="infobox">
+                        <tr><th colspan="2" class="infobox-title" data-color="FF85CC">Peach</th></tr>
+                        <tr>
+                            <td colspan="2" class="infobox-image pixelated">
+                                <img src="../../char-images" alt="Peach">
+                                <div class="infobox-caption">[Peach caption]</div>
+                            </td>
+                        </tr>
+                        <tr><th>Full name</th><td>Princess Peach Aurora Toadstool (Toadstool-Jumpman after <i>The Bowser Revolution</i>)</td></tr>
+                        <tr><th>Alias(es)</th><td>Princess Peach</td></tr>
+                        <tr><th>Icon</th><td><img class="infobox-icon" src="../../sprites/characters/primary_chargeverse/peach.png" alt="Peach's sprite"></td></tr>
+                        <tr><th>Birthday</th><td>September 13, 2000 (26 as of 2026)</td></tr>
+                        <tr><th>Birthplace</th><td><a class="missing" href="../locations/drifting_planet.html" title="This page hasn't been written yet">Drifting Planet, ? Block Galaxy</a></td></tr>
+                        <tr><th>Height</th><td>6&prime;0&Prime;</td></tr>
+                        <tr><th>Gender</th><td>Female</td></tr>
+                        <tr><th>Occupation</th><td>Ruler, Adventurer</td></tr>
+                        <tr>
+                            <th>Family</th>
+                            <td>
+                                <div class="expandable">
+                                    <div class="expandable-content">
+                                        <ul>
+                                            <li><a class="missing" href="../../articles/chargeverse/rosalina.html" title="This page hasn't been written yet">Rosalina</a> (sister)</li>
+                                            <li><a class="missing" href="../../articles/chargeverse/toadsworth.html" title="This page hasn't been written yet">Toadsworth</a> (caretaker/adoptive father)</li>
+                                            <li><a href="../../articles/chargeverse/mario.html"><img class="inline-icon" src="../../sprites/characters/primary_chargeverse/mario.png" alt="">Mario</a> (friend, later spouse)</li>
+                                            <li><a href="../../articles/chargeverse/luigi.html"><img class="inline-icon" src="../../sprites/characters/primary_chargeverse/luigi.png" alt="">Luigi</a> (friend, later brother-in-law)</li>
+                                            <li><a href="../../articles/chargeverse/daisy.html"><img class="inline-icon" src="../../sprites/characters/primary_chargeverse/daisy.png" alt="">Daisy</a> (friend, later sister-in-law)</li>
+                                        </ul>
+                                    </div>
+                                    <button type="button" class="btn expand-btn">Expand</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr><th>Nationality</th><td>Mushroomian, Aurelian</td></tr>
+                        <tr><th>Ethnicity</th><td>Starish</td></tr>
+                        <tr><th>Species</th><td>Human (enhanced)</td></tr>
+                        <tr><th>Hair Color</th><td>Blonde</td></tr>
+                        <tr><th>Eye Color</th><td>Blue</td></tr>
+                        <tr><th>First appearance</th><td><i>Story of the Flowers</i></td></tr>
+                        <tr><th>Latest appearance</th><td><i>Birthday Bros.</i></td></tr>
+                        <tr><th>Creator</th><td>Nintendo</td></tr>
+                    </table>
+
+                    <h2>Appearance</h2>
+                    <p>Princess Peach usually wears her iconic pink dress with white gloves and a yellow crown. She has long blonde hair and blue eyes. Other outfits usually incorporate similar pink colors to her dress.</p>
+
+                    <h2>Personality</h2>
+                    <p>Princess Peach is known for her kind and compassionate nature. Even with being the youngest of the group, she always acts more mature, often being the one to make sure Mario and Daisy's antics don't get too out of hand. Alongside this, Peach is considerate of others and takes the time to understand their feelings. Her relationship with Mario is built on a close friendship and mutual affection, and she is one of the people who understands him best.</p>
+
+                    <h2>History</h2>
+
+                    <h3>Story of the Flowers</h3>
+                    <p><i>Story of the Flowers</i> is the first story that Peach appear in.</p>
+
+                    <h2>Abilities</h2>
+                    <p>As one of the seven Star Children, Peach possesses extreme, superhuman abilities, such as:</p>
+                    <ul>
+                        <li><b>Strength: </b>Similar to other Star Children, Peach is stronger than average, but lower than the other Star Children due to her telekinesis ability.</i>.</li>
+                        <li><b>Jump: </b>Like Mario and Luigi, Peach is also able to jump high, about 4 times her own height.</li>
+                        <li><b>Durability / Resistance: </b>All Star Children have a natural ability to resist most harsh elements. Peach is able to survive about the same conditions as the other human Star Children (Mario and Luigi). This ability also allows Peach to breathe in the low-oxygen enviroments of space and underwater.</li>
+                        <li><b>Telekinesis: </b>Peach has Direct Telekinesis (the ability to move objects with her mind). This ability allows her to manipulate objects from a distance, including heavy objects and other people (such as Bowser as shown in <i>Mario & Luigi: Bowser's Inside Story</i>).</li>
+                        <li><b>Creation: </b>Creation is the ability to generate elements on the fly. Due to Peach having telekinesis, she has no creation power. Creation powers are not common across the Star Children.</li>
+                    </ul>
+                    <p>Alongside the powers granted to the Star Children, Mario also has access to the various power-ups accross Aurelia.</p>
+
+                    <h2 id="sub-characters">Sub-Characters</h2>
+                    <h3 id="chaos-peach">Chaos Peach</h3>
+                    <p>Chaos Peach is an alter-ego of Peach created by the Chaos Controller, making her similar to Daisy. After the controller self-destructs, she returns to normal, fazed by what just happened.</p>
+                   
+                    <h2>Gallery</h2>
+                    <div class="gallery">
+                        <div class="gallery-item">
+                            <figure class="gallery-box">
+                                <img src="../../images/example.png" alt="Description">
+                                <figcaption>Mii by Charge</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <h2>Trivia</h2>
+                    <ul>
+                        <li>Even though Peach is the youngest out of the Core Four by 5 months, she acts the most mature out of all of them.</li>
+                    </ul>
+
+                </div><!-- /article-content -->
+            </div><!-- /article-layout -->
+
+        </div><!-- /article-box -->
+
+        <div class="cols">
+            <div class="col-full">
+                <div class="panel site-footer">
+                    <p><a class="back-to-top" href="#top">&uarr; Back to top</a></p>
+                    <p><a href="https://archiveofourown.org/users/ChargeUp03/works">Read the stories on AO3 ↗</a> &middot; <a href="https://github.com/ChargeUp03/Chargeverse-Wiki">GitHub ↗</a></p>
+                    <p>The characters, locations, and objects featured in these stories are the property of Nintendo, Microsoft/Mojang, Google, Apple, and Samsung. Original characters, locations, and storylines are &copy; Charge, 2024-2026.</p>
+                </div>
+            </div>
+        </div>
+    </div><!-- /article-wrap -->
+
+</body>
+</html>

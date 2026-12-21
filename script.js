@@ -1,3 +1,9 @@
+/* Chargeverse Wiki - shared script
+   Plain old-style JavaScript (var, XMLHttpRequest, no arrow functions) so it
+   runs on older devices. Load it in <head> so the theme applies before the
+   page paints. Every feature checks that its elements exist, so one file
+   serves the homepage, article pages and the 404 page. */
+
 var THEME_KEY = 'chargeverse-theme';
 
 /* On phones, article sections start collapsed. Set to false to start open. */
@@ -116,6 +122,17 @@ function setupSearch() {
     form.onsubmit = function () {
         return trim(input.value) !== '';
     };
+
+    /* On a thin screen the box is too narrow for "Search the wiki", so show just "Search". */
+    function fitSearchPlaceholder() {
+        var w = input.clientWidth;
+        input.setAttribute('placeholder', (w && w < 150) ? 'Search' : 'Search the wiki');
+    }
+    fitSearchPlaceholder();
+    onLoad(fitSearchPlaceholder);
+    if (window.addEventListener) {
+        window.addEventListener('resize', fitSearchPlaceholder, false);
+    }
 }
 
 /* ---------- Did you know... (homepage) ---------- */
@@ -496,6 +513,114 @@ function scrollToTop() {
     }, 16);
 }
 
+/* ---------- Navigation boxes ---------- */
+/* A page can hold a .navbox directly, or an empty
+   <div class="navbox-slot" data-src="../../navboxes/characters.html"></div>
+   that gets filled from one shared file, so a change is made in one place.
+   Either way the title bar gets a [hide]/[show] link. Add class="navbox-collapsed"
+   to a box to start it closed. */
+function initNavbox(box) {
+    if (!box || box._navReady) { return; }
+    box._navReady = true;
+    var title = box.querySelector('.navbox-title');
+    if (!title) { return; }
+
+    var toggle = document.createElement('span');
+    toggle.className = 'navbox-toggle';
+    var link = document.createElement('a');
+    link.href = '#';
+
+    function label() {
+        link.innerHTML = hasClass(box, 'navbox-collapsed') ? 'show' : 'hide';
+    }
+    label();
+
+    link.onclick = function () {
+        if (hasClass(box, 'navbox-collapsed')) {
+            removeClass(box, 'navbox-collapsed');
+        } else {
+            addClass(box, 'navbox-collapsed');
+        }
+        label();
+        return false;
+    };
+
+    toggle.appendChild(document.createTextNode('['));
+    toggle.appendChild(link);
+    toggle.appendChild(document.createTextNode(']'));
+    title.insertBefore(toggle, title.firstChild); /* floated right, so it goes first */
+}
+
+function loadNavbox(slot) {
+    var src = slot.getAttribute('data-src');
+    if (!src) { return; }
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', src + '?_=' + new Date().getTime(), true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) { return; }
+        var ok = (xhr.status >= 200 && xhr.status < 300) ||
+                 (xhr.status === 0 && xhr.responseText);
+        if (!ok) { return; } /* leaves the page's own fallback text in place */
+        slot.innerHTML = xhr.responseText;
+        initNavbox(slot.querySelector('.navbox'));
+    };
+    xhr.send(null);
+}
+
+function setupNavboxes() {
+    if (!document.querySelectorAll) { return; }
+    var boxes = document.querySelectorAll('.navbox');
+    var i;
+    for (i = 0; i < boxes.length; i++) { initNavbox(boxes[i]); }
+    var slots = document.querySelectorAll('.navbox-slot');
+    for (i = 0; i < slots.length; i++) { loadNavbox(slots[i]); }
+}
+
+/* ---------- Infobox title color ---------- */
+/* <th class="infobox-title" data-color="#43b047"> colors the title bar. Accepts #rgb or #rrggbb
+   (the # is optional). Empty or invalid values are ignored, so the default color stays.
+   The text turns white or near-black, whichever is easier to read on that color. */
+function parseHexColor(value) {
+    var m = /^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(trim(value || ''));
+    if (!m) { return null; }
+    var h = m[1];
+    if (h.length === 3) {
+        h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    }
+    return {
+        css: '#' + h.toLowerCase(),
+        r: parseInt(h.substr(0, 2), 16),
+        g: parseInt(h.substr(2, 2), 16),
+        b: parseInt(h.substr(4, 2), 16)
+    };
+}
+
+function relativeLuminance(c) {
+    function channel(v) {
+        v = v / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
+}
+
+function readableTextOn(c) {
+    var lum = relativeLuminance(c);
+    var white = 1.05 / (lum + 0.05);
+    var dark = (lum + 0.05) / (0.0056 + 0.05); /* #111111 */
+    return white >= dark ? '#ffffff' : '#111111';
+}
+
+function setupInfoboxColors() {
+    if (!document.querySelectorAll) { return; }
+    var titles = document.querySelectorAll('.infobox-title[data-color]');
+    for (var i = 0; i < titles.length; i++) {
+        var c = parseHexColor(titles[i].getAttribute('data-color'));
+        if (!c) { continue; }
+        titles[i].style.backgroundColor = c.css;
+        titles[i].style.color = readableTextOn(c);
+    }
+}
+
 onReady(function () {
     setupThemeToggle();
     setupSpoilerToggle();
@@ -506,5 +631,7 @@ onReady(function () {
     setupToc();
     setupCollapsibles();
     setupExpandables();
+    setupInfoboxColors();
+    setupNavboxes();
     revealHash();
 });
