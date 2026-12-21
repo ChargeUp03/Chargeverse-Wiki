@@ -26,6 +26,43 @@ function applyTheme(t) {
     } else {
         document.documentElement.removeAttribute('data-theme');
     }
+    updateThemedImages();
+}
+
+/* ---------- Images with a dark-mode version ---------- */
+/* <img src="sprites/homepage/ball.png" data-dark-src="sprites/homepage/dark_ball.png" alt="Objects">
+   The src is the light-mode image. In dark mode the script swaps in the data-dark-src one,
+   and swaps back when the theme changes. If the stylesheet didn't load properly (so the page
+   isn't actually dark) or JavaScript is off, the light image stays. */
+function themeStylesLoaded() {
+    if (!window.getComputedStyle) { return false; }
+    var v = window.getComputedStyle(document.documentElement).getPropertyValue('--bg-color-1');
+    return !!v && v.replace(/\s+/g, '') !== '';
+}
+
+function updateThemedImages() {
+    if (!document.querySelectorAll) { return; }
+    var imgs = document.querySelectorAll('img[data-dark-src]');
+    if (imgs.length === 0) { return; }
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' && themeStylesLoaded();
+    for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        if (!img.getAttribute('data-light-src')) {
+            img.setAttribute('data-light-src', img.getAttribute('src'));
+        }
+        var want = dark ? img.getAttribute('data-dark-src') : img.getAttribute('data-light-src');
+        if (img.getAttribute('src') !== want) { img.setAttribute('src', want); }
+    }
+}
+
+/* load the other version ahead of time so toggling doesn't flash */
+function preloadThemedImages() {
+    if (!document.querySelectorAll) { return; }
+    var imgs = document.querySelectorAll('img[data-dark-src]');
+    for (var i = 0; i < imgs.length; i++) {
+        var pre = new Image();
+        pre.src = imgs[i].getAttribute('data-dark-src');
+    }
 }
 
 applyTheme(getSavedTheme());
@@ -622,6 +659,8 @@ function setupInfoboxColors() {
 }
 
 onReady(function () {
+    updateThemedImages();
+    preloadThemedImages();
     setupThemeToggle();
     setupSpoilerToggle();
     setupSpoilerReveal();
