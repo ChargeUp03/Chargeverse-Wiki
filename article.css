@@ -281,6 +281,7 @@
 .banner-missing  { border-left-color: #d9534f; }
 .banner-noimage  { border-left-color: #8e5bc4; }
 .banner-outdated { border-left-color: #3b82c4; }
+.banner-general { border-left-color: #b2b2b2; }
 
 /* Smaller version for the top of a section */
 .banner-small {

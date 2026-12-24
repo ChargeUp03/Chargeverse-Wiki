@@ -550,69 +550,6 @@ function scrollToTop() {
     }, 16);
 }
 
-/* ---------- Navigation boxes ---------- */
-/* A page can hold a .navbox directly, or an empty
-   <div class="navbox-slot" data-src="../../navboxes/characters.html"></div>
-   that gets filled from one shared file, so a change is made in one place.
-   Either way the title bar gets a [hide]/[show] link. Add class="navbox-collapsed"
-   to a box to start it closed. */
-function initNavbox(box) {
-    if (!box || box._navReady) { return; }
-    box._navReady = true;
-    var title = box.querySelector('.navbox-title');
-    if (!title) { return; }
-
-    var toggle = document.createElement('span');
-    toggle.className = 'navbox-toggle';
-    var link = document.createElement('a');
-    link.href = '#';
-
-    function label() {
-        link.innerHTML = hasClass(box, 'navbox-collapsed') ? 'show' : 'hide';
-    }
-    label();
-
-    link.onclick = function () {
-        if (hasClass(box, 'navbox-collapsed')) {
-            removeClass(box, 'navbox-collapsed');
-        } else {
-            addClass(box, 'navbox-collapsed');
-        }
-        label();
-        return false;
-    };
-
-    toggle.appendChild(document.createTextNode('['));
-    toggle.appendChild(link);
-    toggle.appendChild(document.createTextNode(']'));
-    title.insertBefore(toggle, title.firstChild); /* floated right, so it goes first */
-}
-
-function loadNavbox(slot) {
-    var src = slot.getAttribute('data-src');
-    if (!src) { return; }
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', src + '?_=' + new Date().getTime(), true);
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState !== 4) { return; }
-        var ok = (xhr.status >= 200 && xhr.status < 300) ||
-                 (xhr.status === 0 && xhr.responseText);
-        if (!ok) { return; } /* leaves the page's own fallback text in place */
-        slot.innerHTML = xhr.responseText;
-        initNavbox(slot.querySelector('.navbox'));
-    };
-    xhr.send(null);
-}
-
-function setupNavboxes() {
-    if (!document.querySelectorAll) { return; }
-    var boxes = document.querySelectorAll('.navbox');
-    var i;
-    for (i = 0; i < boxes.length; i++) { initNavbox(boxes[i]); }
-    var slots = document.querySelectorAll('.navbox-slot');
-    for (i = 0; i < slots.length; i++) { loadNavbox(slots[i]); }
-}
-
 /* ---------- Infobox title color ---------- */
 /* <th class="infobox-title" data-color="#43b047"> colors the title bar. Accepts #rgb or #rrggbb
    (the # is optional). Empty or invalid values are ignored, so the default color stays.
@@ -671,6 +608,5 @@ onReady(function () {
     setupCollapsibles();
     setupExpandables();
     setupInfoboxColors();
-    setupNavboxes();
     revealHash();
 });

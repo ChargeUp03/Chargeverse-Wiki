@@ -679,3 +679,9 @@ html {
     outline: 2px solid #ffffff;
     outline-offset: 2px;
 }
+
+/* A homepage button that still points at the 404 page shows as a missing page (red label).
+   Point it at the real page and the red goes away on its own. */
+.tile-link[href$="404.html"] {
+    color: var(--missing-link-color);
+}
