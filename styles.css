@@ -550,11 +550,15 @@ html {
     }
 }
 
-/* Phones: 3 buttons across, smaller labels */
+/* Thinner screens: 3 buttons across, smaller labels, icon centered above the label */
 @media (max-width: 640px) {
+    .tile-grid { margin: 0 4px; padding: 4px 0; } /* lines the buttons up with the boxes above and below */
     .tile { width: 33.333%; padding: 4px; }
     .tile-label { height: 36px; font-size: 0.75rem; }
-    .tile-link > img { height: calc(100% - 36px); }
+    .tile-link > img {
+        height: calc(100% - 36px);
+        padding: calc(20% - 13px) 20% calc(20% - 23px);
+    }
 }
 
 /* Toolbar with logo: logo left, search + theme toggle right */
@@ -684,4 +688,20 @@ html {
    Point it at the real page and the red goes away on its own. */
 .tile-link[href$="404.html"] {
     color: var(--missing-link-color);
+}
+
+/* External links: lighter blue (color only) */
+:root {
+    --ext-link-color: #1c68b9;
+}
+
+[data-theme="dark"] {
+    --ext-link-color: #6fc1fc;
+}
+
+.panel a[href^="http"]:not(.tile-link),
+.panel a[href^="//"]:not(.tile-link),
+.article-box a[href^="http"],
+.article-box a[href^="//"] {
+    color: var(--ext-link-color);
 }
