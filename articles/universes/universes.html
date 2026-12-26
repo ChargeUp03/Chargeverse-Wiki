@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universes - Chargeverse Wiki</title>
+
+    <!-- Search info: the index builder will read these. Keep them filled in. -->
+    <meta name="description" content="desc">
+    <meta name="aliases" content="name; name2">
+    <meta name="page-type" content="article"> <!-- article | list | disambiguation -->
+    <meta name="icon" content="sprites/characters/character-name.png">
+    <!-- path from the site root; remove if the page has no icon -->
+
+    <link rel="apple-touch-icon" href="../../site_assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../site_assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../site_assets/favicon-16x16.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Chargeverse Wiki">
+    <meta name="theme-color" content="#cc1b18" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="../../site_assets/site.webmanifest">
+
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../article.css">
+    <script src="../../script.js"></script>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <a class="site-logo" href="../../index.html"><img src="../../site_assets/The Chargeverse Logo.png"
+                alt="Chargeverse Wiki home"></a>
+        <div class="controls">
+            <div class="search-container" id="search-box">
+                <form class="search-form" id="search-form" action="../../search.html" method="get">
+                    <input class="search-input" id="search-input" type="text" name="q" placeholder="Search the wiki"
+                        aria-label="Search the wiki" autocomplete="off">
+                    <button class="icon-btn" id="search-btn" type="button" aria-label="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <button class="icon-btn" id="spoiler-toggle" type="button" aria-label="Spoiler mode" title="Spoiler mode">
+                <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                </svg>
+                <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z" />
+                </svg>
+            </button>
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light/dark mode"
+                title="Toggle light/dark mode">
+                <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.3 3a9 9 0 1 0 8.7 11.6A7 7 0 0 1 12.3 3z" />
+                </svg>
+                <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="article-wrap">
+        <div class="article-box">
+
+            <h1 class="article-title">Universes</h1>
+
+            <div class="article-layout" id="article-layout">
+
+                <!-- Table of contents: filled in automatically from the h2/h3 headings. Leave empty. -->
+                <div class="toc" id="toc">
+                    <div class="toc-title"><strong>Contents</strong></div>
+                    <ol id="toc-list"></ol>
+                </div>
+
+                <div class="article-content" id="article-content">
+
+                    <p>A universe is a single timeline contained within a multiverse, usually the focus of most stories in that multiverse.</p>
+
+                    <div class="banner banner-general banner-small"><img class="banner-icon" src="../../sprites/banner/exclamation_box.png" alt=""><div class="banner-text"><strong class="banner-title">Important Note</strong>While the Chargeverse is often used with all work written by Charge, it is also used as the name for the Mario universe. For organizational purposes, the Mario universe will not be refered to as the Chargeverse on this page.</div></div>
+
+                    <h2>Universe Info</h2>
+
+                    <h3>Structure</h3>
+                    <ul>
+                        <li>Universes are the lowest level of existence within a multiverse, containing all events and
+                            entities that occur within a single timeline. There can be multiple universes within a
+                            single multiverse, and each follows the same canon. Univeres typically have a hub universe
+                            where inhabitants and of all the universes can meet.</li>
+                        <li>Multiverses are one above universes, representing a collection of multiple universes within
+                            a single series.</li>
+                        <li>Omniverses are the second highest level of existence, encompassing all multiverses and
+                            universes within a single overarching framework. These represent a category of content, such
+                            as gaming.</li>
+                        <li>The metaverse is the absoulte highest level of existence, encompassing all omniverses. These
+                            contain every category of content.</li>
+                    </ul>
+
+                    <h3>Structure (Mineverse)</h3>
+                    <p>The Mineverse follows an alternate structure, where each version of <i>Minecraft</i> represents
+                        its own multiverse. The hub universe in the Mineverse is the <a class="missing"
+                            href="../../404.html">Portal Hall</a>.</p>
+
+                    <h3>Canon</h3>
+                    <p>Canon refers to events or facts that will always occur/must always be met for a universe to
+                        function. For example, in Mario's multiverse, there must always be a Mario-like hero.</p>
+
+                    <h2>List of -Verses</h2>
+                    <p>The following is a list of each universes, multiverse, and omniverse. This list only contains
+                        universes that appear in a story, are implied to exist due to a character present in another
+                        universe, or are mentioned by name.</p>
+
+                    <ul>
+                        <li><a class="missing" href="../../404.html">Metaverse</a>: The absolute highest level of
+                            existence, encompassing everything.
+                            <ul>
+                                <li><a class="missing" href="../../404.html">Gaming Omniverse</a>: An omniverse
+                                    containing all multiverses that originate from gaming content.
+                                    <ul>
+                                        <li><a class="missing" href="../../404.html">Chargeverse (Super Mario)</a>: The
+                                            original multiverse of the Chargeverse, centered on Mario, Luigi, Peach, and
+                                            Daisy. This universe is seperate from Nintendo's Mario universe. The
+                                            Chargeverse links all the Mario games as closely together as possible.</li>
+                                        <li><a class="missing" href="../../404.html">The Mineverse</a>: The multiverse
+                                            centered on <i>Minecraft</i>, where each version of the game represents its
+                                            own universe.</li>
+                                        <li><a class="missing" href="../../404.html">Sonic the Hedgehog</a>: The
+                                            multiverse centered on Sonic the Hedgehog.</li>
+                                        <li><a class="missing" href="../../404.html">Super Smash Bros.</a>: The multiverse
+                                            centered on <i>Super Smash Bros.</i> This series only contains content
+                                            original to the Smash series, as characters travel from other gaming
+                                            universes to compete in Smash.</li>
+                                    </ul>
+                                </li>
+                                <li><a class="missing" href="../../404.html">Video Omniverse</a>: An omniverse
+                                    containing all multiverses that originate from video, movie, or show content.
+                                    <ul>
+                                        <li><a class="missing" href="../../404.html">#BestPhonesForever</a>: The multiverse centered on antromorphic smartphones iPhone and Pixel. This universe is an alternate version of the Earth in the Mario universe.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                </div><!-- /article-content -->
+            </div><!-- /article-layout -->
+
+        </div><!-- /article-box -->
+
+        <div class="cols">
+            <div class="col-full">
+                <div class="panel site-footer">
+                    <p><a class="back-to-top" href="#top">&uarr; Back to top</a></p>
+                    <p><a href="https://archiveofourown.org/users/ChargeUp03/works">Read the stories on AO3 ↗</a>
+                        &middot; <a href="https://github.com/ChargeUp03/Chargeverse-Wiki">GitHub ↗</a></p>
+                    <p>The characters, locations, and objects featured in these stories are the property of Nintendo,
+                        Microsoft/Mojang, SEGA, Google, Apple, and Samsung. Original characters, locations, and
+                        storylines are &copy; Charge, 2024-2026.</p>
+                </div>
+            </div>
+        </div>
+    </div><!-- /article-wrap -->
+
+</body>
+
+</html>

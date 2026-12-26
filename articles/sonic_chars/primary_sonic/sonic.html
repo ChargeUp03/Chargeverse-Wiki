@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic - Chargeverse Wiki</title>
+
+    <!-- Search info: the index builder will read these. Keep them filled in. -->
+    <meta name="description" content="desc">
+    <meta name="aliases" content="Sonic; Sonic the Hedgehog">
+    <meta name="page-type" content="article"> <!-- article | list | disambiguation -->
+    <meta name="icon" content="../../sprites/characters/primary_sonic/sonic.png"> <!-- path from the site root; remove if the page has no icon -->
+
+    <link rel="apple-touch-icon" href="../../../site_assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../site_assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../site_assets/favicon-16x16.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Chargeverse Wiki">
+    <meta name="theme-color" content="#cc1b18" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="../../../site_assets/site.webmanifest">
+
+    <link rel="stylesheet" href="../../../styles.css">
+    <link rel="stylesheet" href="../../../article.css">
+    <script src="../../../script.js"></script>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a class="site-logo" href="../../../index.html"><img src="../../../site_assets/The Chargeverse Logo.png" alt="Chargeverse Wiki home"></a>
+        <div class="controls">
+            <div class="search-container" id="search-box">
+                <form class="search-form" id="search-form" action="../../search.html" method="get">
+                    <input class="search-input" id="search-input" type="text" name="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+                    <button class="icon-btn" id="search-btn" type="button" aria-label="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    </button>
+                </form>
+            </div>
+            <button class="icon-btn" id="spoiler-toggle" type="button" aria-label="Spoiler mode" title="Spoiler mode">
+                <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>
+            </button>
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+                <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 3a9 9 0 1 0 8.7 11.6A7 7 0 0 1 12.3 3z"/></svg>
+                <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="article-wrap">
+        <div class="article-box">
+
+            <h1 class="article-title">Sonic</h1>
+
+            <div class="banner banner-wip"><img class="banner-icon" src="../../../sprites/banner/mario_builder.png" alt=""><div class="banner-text"><strong class="banner-title">This article is a WIP.</strong>Information in this article may be subject to change.</div></div>
+
+            <div class="article-layout" id="article-layout">
+
+                <!-- Table of contents: filled in automatically from the h2/h3 headings. Leave empty. -->
+                <div class="toc" id="toc">
+                    <div class="toc-title"><strong>Contents</strong></div>
+                    <ol id="toc-list"></ol>
+                </div>
+
+                <div class="article-content" id="article-content">
+
+                    <p>Sonic the Hedgehog is the main character of the Sonic universe and a friend to many characters from the Mario universe.</p>
+                    <p>While Sonic usually appears in his own series, him and Mario sometimes meet, most notably in the Olympic Games.</p>
+
+                    <!-- CHARACTER INFOBOX -->
+                    <table class="infobox">
+                        <tr>
+                            <th colspan="2" class="infobox-title" data-color="#17569B">Sonic</th>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="infobox-image pixelated">
+                                <img src="../../char-images" alt="Sonic">
+                                <div class="infobox-caption">[Sonic caption]</div>
+                            </td>
+                        </tr>
+                        <tr><th>Full name</th><td>Sonic the Hedgehog</td></tr>
+                        <tr><th>Alias(es)</th><td>N/A</td></tr>
+                        <tr><th>Icon</th><td><img class="infobox-icon" src="../../../sprites/characters/primary_sonic/sonic.png" alt="Sonic's sprite"></td></tr>
+                        <tr><th>Birthday</th><td>June 23</td></tr>
+                        <tr><th>Birthplace</th><td>???</td></tr>
+                        <tr><th>Height</th><td>3&prime;3&Prime;</td></tr>
+                        <tr><th>Gender</th><td>Male</td></tr>
+                        <tr><th>Occupation</th><td>Adventurer</td></tr>
+                        <tr><th>Family</th><td>None</td></tr>
+                        <tr><th>Nationality</th><td>???</td></tr>
+                        <tr><th>Ethnicity</th><td>???</td></tr>
+                        <tr><th>Species</th><td>Hedgehog (enhanced)</td></tr>
+                        <tr><th>Hair Color</th><td>Blue/tan</td></tr>
+                        <tr><th>Eye Color</th><td>Green</td></tr>
+                        <tr><th>First appearance</th><td><i>Olympic Games</i> (Chargeverse)</td></tr>
+                        <tr><th>Latest appearance</th><td><i>Olympic Games</i> (Chargeverse)</td></tr>
+                        <tr><th>Creator</th><td>SEGA</td></tr>
+                    </table>
+
+                    <h2>Appearance</h2>
+                    <p>Sonic is a blue hedgehog with green eyes, typically wearing red shoes. Otherwise, he usually wears no other clothes (which this is often made a joke of). Sonic has quills on the back of his head and some on his back, and tan on his chest, face, and ears..</p>
+
+                    <h2>Personality</h2>
+                    <p>wip</p>
+
+                    <h2>History</h2>
+
+                    <h4>Appearances in the Chargeverse</h4>
+                    <h3>Olympic Games</h3>
+                    <p><i>Olympic Games</i> is the first story Sonic appears in. When Mario finds out that they stopped doing the Olympic Games and notes how it was fun, Sonic says that he didn't find it fun due to not being allowed to use his speed, which Mario agrees with.</p>
+
+                    <h2>Abilities</h2>
+                    <p>Sonic possesses extreme hyperspeed, being able to outrun nearly everything and accelrate extremely quickly. Sonic's speed is his defining trait. wip</p>
+
+                    <h2>Trivia</h2>
+                    <ul>
+                        <li>As of the time of writing, Sonic has only ever appeared in one story in the Chargeverse</i>.</li>
+                    </ul>
+
+                </div><!-- /article-content -->
+            </div><!-- /article-layout -->
+
+        </div><!-- /article-box -->
+
+        <div class="cols">
+            <div class="col-full">
+                <div class="panel site-footer">
+                    <p><a class="back-to-top" href="#top">&uarr; Back to top</a></p>
+                    <p><a href="https://archiveofourown.org/users/ChargeUp03/works">Read the stories on AO3 ↗</a> &middot; <a href="https://github.com/ChargeUp03/Chargeverse-Wiki">GitHub ↗</a></p>
+                    <p>The characters, locations, and objects featured in these stories are the property of Nintendo, Microsoft/Mojang, SEGA, Google, Apple, and Samsung. Original characters, locations, and storylines are &copy; Charge, 2024-2026.</p>
+                </div>
+            </div>
+        </div>
+    </div><!-- /article-wrap -->
+
+</body>
+</html>
