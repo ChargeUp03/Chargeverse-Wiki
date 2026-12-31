@@ -705,3 +705,48 @@ html {
 .article-box a[href^="//"] {
     color: var(--ext-link-color);
 }
+
+/* ---------- Visited links ---------- */
+:root {
+    --visited-link-color: #5b2d91;
+    --ext-visited-link-color: #7d4fb3;
+}
+
+[data-theme="dark"] {
+    --visited-link-color: #b497f0;
+    --ext-visited-link-color: #d0b0ff;
+}
+
+/* Internal links */
+.panel-body a:visited:not(.missing),
+.site-footer a:visited:not(.missing):not(.back-to-top),
+.article-box a:visited:not(.missing) {
+    color: var(--visited-link-color);
+}
+
+/* The table of contents keeps its normal color */
+.article-box .toc a:visited:not(.missing) {
+    color: var(--link-color);
+}
+
+/* External links */
+.panel-body a[href^="http"]:visited:not(.missing),
+.panel-body a[href^="//"]:visited:not(.missing),
+.site-footer a[href^="http"]:visited:not(.missing):not(.back-to-top),
+.site-footer a[href^="//"]:visited:not(.missing):not(.back-to-top),
+.article-box a[href^="http"]:visited:not(.missing),
+.article-box a[href^="//"]:visited:not(.missing) {
+    color: var(--ext-visited-link-color);
+}
+
+/* ---------- Link examples (look like links, aren't clickable) ---------- */
+.link-example {
+    color: var(--link-color);
+    text-decoration: underline;
+    cursor: default;
+}
+
+.link-example.external         { color: var(--ext-link-color); }
+.link-example.visited          { color: var(--visited-link-color); }
+.link-example.external.visited { color: var(--ext-visited-link-color); }
+.link-example.missing          { color: var(--missing-link-color); }
